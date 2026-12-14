@@ -45,6 +45,18 @@ rm -rf ~/.cache/plasmashell/qmlcache
 nohup plasmashell --replace > /tmp/plasmashell-replace.log 2>&1 &
 ```
 
+**Never leave the user without a taskbar.** Restarting plasmashell kills the
+user's panel. After any restart, confirm it came back and stays up:
+
+```sh
+sleep 5; pgrep -a plasmashell || systemctl --user start plasma-plasmashell.service
+```
+
+If plasmashell is not running (crashed, exited, or the `--replace` process
+died with the agent's shell), restore it immediately with
+`systemctl --user start plasma-plasmashell.service` and verify again before
+moving on. Never end a turn with plasmashell down.
+
 ## Commit conventions
 
 - **Minimal commits.** One logical change per commit. The user has explicitly
