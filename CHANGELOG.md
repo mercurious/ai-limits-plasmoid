@@ -1,7 +1,24 @@
 # Changelog
 
+## 1.6.2
+
+- Fixed: the panel widget now blends into the taskbar and highlights only on hover.
+
 ## 1.6.1
 
+- Added: `limit-widget-helper --status` reports the widget's recent collector
+  runs from `~/.cache/limit-widget/runs.jsonl` (start time, duration, each
+  provider's state and reason, and runs that died before finishing). It exits
+  non-zero when the latest run failed, so you can check the widget without a
+  screenshot. Unreadable helper output is also logged to the journal.
+- Fixed: error rows say what actually went wrong. A program that cannot be
+  found or started is no longer reported as "timed out", and timeouts name
+  the step and limit (for example `gh api timed out after 8s`).
+- Fixed: the widget could show a Python traceback when `agy` wrote bytes that
+  were not valid UTF-8, or when its output was read mid-character; the output
+  is now decoded leniently.
+- Fixed: an unexpected failure in one provider no longer replaces the whole
+  widget with a traceback; that provider shows an error row with the message.
 - Fixed: Copilot keeps showing its allowance once usage passes the plan limit.
   GitHub reports spending past the allowance as a negative balance, which the
   collector rejected as unreadable, so the row went blank. It now shows 0 left.
