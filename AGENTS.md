@@ -70,6 +70,35 @@ died with the agent's shell), restore it immediately with
 `systemctl --user start plasma-plasmashell.service` and verify again before
 moving on. Never end a turn with plasmashell down.
 
+## Fork and upstream
+
+This repository is a fork of
+[SLASHLogin/ai-limits-plasmoid](https://github.com/SLASHLogin/ai-limits-plasmoid).
+Upstream owns the project's conventions; this file records this fork's
+preferences. Writing a rule down here does not make it override upstream.
+
+- Where a fork preference conflicts with upstream behaviour, upstream's
+  behaviour stays the default and ours becomes a setting or a local choice.
+- Changes meant for upstream follow upstream's own `AGENTS.md` and
+  `CONTRIBUTING.md` (e.g. before/after screenshots for UI changes), and are
+  offered as proposals, not as rules upstream broke.
+- When upstream adopts a fork feature in its own form, switch to upstream's
+  version and drop ours instead of carrying both.
+
+Fork-only features on top of upstream 1.7.0:
+
+- Applet id `io.github.mercurious.ailimits`, so a KDE Store update of
+  upstream's widget cannot replace the fork.
+- Antigravity read from the `agy` CLI's `/usage` report (works without the
+  app running); upstream reads the running app's local server instead.
+- Collector run logging and `limit-widget-helper --status`.
+- Panel widget background shown only on hover.
+
+Fork features upstream adopted in 1.7.0, where we use upstream's version:
+segment meters (`panelMode=segments`), exhausted windows keeping their
+percentage (`exhaustedShowsPercent`), hiding no-usage providers from the
+tooltip, Copilot pinned account and overage.
+
 ## Commit conventions
 
 - **Minimal commits.** One logical change per commit. The user has explicitly
