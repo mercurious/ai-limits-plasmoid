@@ -1,5 +1,7 @@
 # AGENTS.md — AI Limits (KDE Plasma 6 widget)
 
+Memory: read HANDOFF.md first; record decisions in DECISIONS.md; update both and commit before ending a session (see ~/AGENTS.md § MEMORY).
+
 This file captures conventions and preferences learned from the project's
 development history. Follow these unless the user explicitly asks otherwise.
 
