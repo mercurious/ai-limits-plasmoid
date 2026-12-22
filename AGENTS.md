@@ -187,7 +187,8 @@ When the user asks to release:
 2. Bump version in `package/metadata.json` (already done in feature commits)
 3. Tag: `git tag -a "v<version>" -m "AI Limits <version>"` (matching the
    `v1.2.1` annotated tag format)
-4. Push: `git push origin main && git push origin v<version>`
+4. Push: `git push fork main && git push fork v<version>` (`origin` is upstream
+   SLASHLogin/ai-limits-plasmoid; `fork` is mercurious/ai-limits-plasmoid)
 5. The release workflow (`.github/workflows/release.yml`) verifies, builds the
    archive, audits it, and publishes the GitHub release.
 
