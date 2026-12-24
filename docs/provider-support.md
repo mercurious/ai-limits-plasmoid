@@ -27,7 +27,7 @@ provider can be switched off with `"enabled": false`.
 | [Alibaba](https://modelstudio.console.alibabacloud.com/ap-southeast-1/?tab=coding-plan#/efm/coding_plan) | Browser session | Coding Plan requests used in the 5-hour, weekly, and billing-month windows; plan name | cookie in providers.json (Model Studio / Bailian console), or ALIBABA_CODING_PLAN_COOKIE; fallback apiKey, or ALIBABA_CODING_PLAN_API_KEY / ALIBABA_QWEN_API_KEY / DASHSCOPE_API_KEY; region "international" (default) or "china" | POST /data/api.json queryCodingPlanInstanceInfoV2 on bailian-singapore-cs.alibabacloud.com (bailian-cs.console.aliyun.com for China) |
 | [Alibaba Token Plan](https://modelstudio.console.alibabacloud.com/ap-southeast-1/?tab=plan#/efm/subscription/token-plan) | CLI | Team: credits used of the pool with the cycle reset; Personal: 5-hour, weekly, and monthly usage | region "intl" (default), "cn", "intl-personal", or "cn-personal"; the Bailian CLI `bl` (Team: bl auth login --open-api with read-only AK/SK; Personal: bl auth login --oauth), or cookie in providers.json / ALIBABA_TOKEN_PLAN_COOKIE; source "auto" (default), "cli", or "web" | bl token-plan list-seats / bl console call; or POST /data/api.json GetSubscriptionSummary (Team) and tokenplan/personal/api/v2/usage (Personal) on the Bailian console |
 | [Amp](https://ampcode.com/settings/usage) | CLI | Tier agent dollars and orb hours, Amp Free, individual and workspace credits (USD) | the signed-in `amp` CLI, or apiKey in providers.json / AMP_API_KEY (an Amp access token), or an ampcode.com cookie (session) | `amp usage`, POST https://ampcode.com/api/internal?userDisplayBalanceInfo, or the ampcode.com/settings page |
-| [Antigravity](https://antigravity.google) | Local files | One percent window per model vendor (Gemini, Claude) at its tightest model, with reset times; plan tier | Running Antigravity desktop app (~/.gemini/antigravity/daemon/*.json) | POST https://127.0.0.1:<port>/exa.language_server_pb.LanguageServerService/GetUserStatus |
+| [Antigravity](https://antigravity.google) | Local files | agy: one percent window per quota bucket (Gemini 7d); app: one per model vendor at its tightest model; reset times | Signed-in agy CLI, or the running Antigravity desktop app (~/.gemini/antigravity/daemon/*.json) | agy -p /usage, or POST https://127.0.0.1:<port>/exa.language_server_pb.LanguageServerService/GetUserStatus |
 | [Atlas Cloud](https://www.atlascloud.ai/console) | API key | Account balance (USD) | apiKey in providers.json, or ATLASCLOUD_API_KEY | GET https://api.atlascloud.ai/public/v1/balance |
 | [Augment](https://app.augmentcode.com/account/subscription) | CLI | Credits used of the billing cycle's allowance, cycle end, plan | the signed-in `auggie` CLI (auggie login), or an app.augmentcode.com cookie in providers.json | `auggie account status`, or GET https://app.augmentcode.com/api/credits and /api/subscription |
 | [Azure OpenAI](https://ai.azure.com) | API key | Deployment status and model; no quota is exposed | apiKey, endpoint (https://<resource>.openai.azure.com), deployment, optional apiVersion in providers.json, or AZURE_OPENAI_API_KEY, AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_DEPLOYMENT_NAME, AZURE_OPENAI_API_VERSION | POST <endpoint>/openai/deployments/<deployment>/chat/completions (a one-token validation request) |
@@ -312,6 +312,13 @@ rather than a wrong number.
 
 ## Antigravity
 
+The signed-in `agy` CLI is asked first, because it answers whether or not the
+app is open. `agy -p /usage --output-format json` prints the quota buckets of
+the account agy is signed into; it sends no model prompt, and its login is
+never read here. Each bucket becomes a percent window such as `Gemini 7d`. A
+bucket agy marks as disabled is left out. When agy is missing or cannot
+answer, the desktop app is the source.
+
 The Antigravity desktop app starts a language server bound to `127.0.0.1` and
 records it in `~/.gemini/antigravity/daemon/<name>.json` as
 `{"pid", "httpsPort", "httpPort", "csrfToken"}`. The helper reads the files
@@ -335,9 +342,9 @@ The pools are independent: Gemini running out leaves Claude usable. The panel
 therefore shows both values while either pool has quota left, and only the
 time until the closest reset once every pool is exhausted.
 
-If Antigravity is not installed (`~/.gemini/antigravity/daemon/` is absent),
-the module returns no row at all. Once installed, closing the app leaves the
-row signed out so "Hide providers with no usage yet" hides it from the panel.
+If neither agy nor the app (`~/.gemini/antigravity/daemon/`) is installed, the
+module returns no row at all. With the app alone, closing it leaves the row
+signed out so "Hide providers with no usage yet" hides it from the panel.
 
 ## Normalized source contract
 

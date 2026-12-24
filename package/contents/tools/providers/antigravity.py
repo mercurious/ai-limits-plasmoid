@@ -1,6 +1,9 @@
 # SPDX-FileCopyrightText: 2026 SLASHLogin
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Antigravity: model quota from the running desktop app's language server.
+"""Antigravity: model quota from the agy CLI or the running desktop app.
+
+The agy CLI answers whether or not the app is open, so it is asked first (see
+_agy.py); the app is the source where agy is missing or cannot answer.
 
 The Antigravity desktop app starts a language server bound to 127.0.0.1 and
 records its ports and CSRF token in ~/.gemini/antigravity/daemon/*.json.
@@ -17,6 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from . import _agy
 from ._sdk import Context, Response, dig, error, num, ok, unauthenticated, unknown, window
 
 SPEC = {
@@ -25,11 +29,11 @@ SPEC = {
     "shortName": "V",
     "symbol": "antigravity-symbolic.svg",
     "url": "https://antigravity.google",
-    "defaultDetail": "Open Antigravity to read model quota",
+    "defaultDetail": "Sign in with agy or open Antigravity to read model quota",
     "auth": "local",
-    "setup": "Running Antigravity desktop app (~/.gemini/antigravity/daemon/*.json)",
-    "source": "POST https://127.0.0.1:<port>/exa.language_server_pb.LanguageServerService/GetUserStatus",
-    "values": "One percent window per model vendor (Gemini, Claude) at its tightest model, with reset times; plan tier",
+    "setup": "Signed-in agy CLI, or the running Antigravity desktop app (~/.gemini/antigravity/daemon/*.json)",
+    "source": "agy -p /usage, or POST https://127.0.0.1:<port>/exa.language_server_pb.LanguageServerService/GetUserStatus",
+    "values": "agy: one percent window per quota bucket (Gemini 7d); app: one per model vendor at its tightest model; reset times",
     "independentPools": True,
     "icon": {
         "from": "[Lobe Icons](https://github.com/lobehub/lobe-icons), `@lobehub/icons-static-svg` (`antigravity.svg`)",
@@ -209,6 +213,15 @@ def plan_detail(user: dict[str, Any]) -> str:
 
 
 def fetch(ctx: Context) -> dict[str, Any] | None:
+    cli = _agy.fetch(ctx)
+    if cli is not None and cli["state"] == "ok":
+        return cli
+    app = app_record(ctx)
+    return app if cli is None or (app is not None and app["state"] == "ok") else cli
+
+
+def app_record(ctx: Context) -> dict[str, Any] | None:
+    """Quota from the running desktop app; None when it is not installed."""
     installed, servers = discover_servers(ctx)
     if not installed and ctx.config.get("enabled") is not True:
         return None
