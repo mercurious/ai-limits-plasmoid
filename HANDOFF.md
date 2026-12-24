@@ -5,7 +5,7 @@ Plasma 6 panel widget showing AI usage limits (ChatGPT/Codex, Claude Code, GitHu
 
 ## State
 - Remotes: `origin` = UPSTREAM SLASHLogin/ai-limits-plasmoid; `fork` = mercurious/ai-limits-plasmoid. Push to `fork` as mercurious — never `origin`.
-- `main` = `fork/main` = upstream 1.7.0 + fork ports, version 1.7.1 (unreleased). The old 1.6.2 fork line is a merge parent.
+- `main` = `fork/main` = upstream 1.7.0 + fork ports, version 1.7.1, released 2026-12-24 as `v1.7.1` on `fork` (GitHub release only; the KDE Store listing is upstream's). The old 1.6.2 fork line is a merge parent.
 - Fork-only code: `_agy.py` (Antigravity quota from the `agy` CLI, desktop app as fallback), run log and `--status`, hover-only panel background, applet id `io.github.mercurious.ailimits`.
 - Installed on the daily driver panel from `main`; upstream's `dev.slashlogin.ailimits` is uninstalled. Panel settings: `panelMode=segments`, `exhaustedShowsPercent=true`, `hiddenProviders=mistral,gemini`.
 - Collector self-check: `package/contents/tools/limit-widget-helper --status` (run log `~/.cache/limit-widget/runs.jsonl`).
@@ -16,8 +16,7 @@ Plasma 6 panel widget showing AI usage limits (ChatGPT/Codex, Claude Code, GitHu
 3. "Claude Code login expired" in the widget is usually real: a CLI self-update can clear `~/.claude/.credentials.json` tokens; fix is `claude` → `/login`, not a widget change.
 
 ## Next steps
-1. Release 1.7.1 on `fork` only when Dave says "release".
-2. Later upstream versions: `git fetch origin && git merge origin/main`; expect conflicts only in the fork-only pieces above, version numbers, and docs.
+1. Later upstream versions: `git fetch origin && git merge origin/main`; expect conflicts only in the fork-only pieces above, version numbers, and docs.
 
 ## Environment
 - Tests: `./tests/run-offline.sh` (network blocked) before every commit; commits use `git commit -s` (DCO), one logical change each, CHANGELOG + metadata version bump for user-visible changes. After changing a provider `SPEC`, run `python3 tools/gen-provider-docs.py`.
