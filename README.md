@@ -40,8 +40,11 @@ The only dependencies are the normal Plasma 6 runtime and Python 3. The
 collector ships inside the widget package, so no separate executable has to be
 on `PATH`.
 
-From the KDE Store, install through **Edit Panel → Add Widgets → Get New
-Widgets**, or install the downloaded archive directly:
+This is the `mercurious` fork of
+[SLASHLogin/ai-limits-plasmoid](https://github.com/SLASHLogin/ai-limits-plasmoid).
+It has its own applet id, `io.github.mercurious.ailimits`, so it installs beside
+the KDE Store version and Store updates never replace it. Install a downloaded
+archive directly:
 
 ```sh
 kpackagetool6 --type Plasma/Applet --install ai-limits.plasmoid

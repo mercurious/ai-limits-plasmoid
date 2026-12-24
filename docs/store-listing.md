@@ -58,7 +58,7 @@ GitHub Copilot, Mistral Vibe, Antigravity, plus 110+ further providers
 built in — with nothing extra to install.
 
 Install: use "Get New Widgets" in Plasma, or download the .plasmoid and run:
-  kpackagetool6 --type Plasma/Applet --install ai-limits-1.7.0.plasmoid
+  kpackagetool6 --type Plasma/Applet --install ai-limits-1.7.1.plasmoid
 Add "AI Limits" via Edit Panel -> Add Widgets. Needs only Plasma 6 and
 Python 3 — the collector ships inside the package, so nothing has to be on
 PATH.

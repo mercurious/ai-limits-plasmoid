@@ -367,7 +367,7 @@ PROVIDER_PACKAGE = "ailimits_providers"
 PROVIDER_WORKERS = 8
 # The fallback glyph for a provider without bundled artwork.
 GENERIC_SYMBOL = "codex-generic-symbolic.svg"
-PLASMOID_PROVIDERS = Path("plasma/plasmoids/dev.slashlogin.ailimits/contents/tools/providers")
+PLASMOID_PROVIDERS = Path("plasma/plasmoids/io.github.mercurious.ailimits/contents/tools/providers")
 
 
 def provider_directory() -> Path | None:

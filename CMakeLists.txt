@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(limit-widget VERSION 1.7.0 LANGUAGES NONE)
+project(limit-widget VERSION 1.7.1 LANGUAGES NONE)
 
 include(CTest)
 
@@ -9,7 +9,7 @@ set(PLASMA_APPLETS_INSTALL_DIR "${CMAKE_INSTALL_DATADIR}/plasma/plasmoids"
     CACHE PATH "Directory in which Plasma applets are installed")
 
 install(DIRECTORY package/
-    DESTINATION "${PLASMA_APPLETS_INSTALL_DIR}/dev.slashlogin.ailimits"
+    DESTINATION "${PLASMA_APPLETS_INSTALL_DIR}/io.github.mercurious.ailimits"
     PATTERN "*.qmlc" EXCLUDE
     PATTERN "__pycache__" EXCLUDE)
 install(PROGRAMS

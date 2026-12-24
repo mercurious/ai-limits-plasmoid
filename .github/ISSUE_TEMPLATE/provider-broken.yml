@@ -34,7 +34,7 @@ body:
         It prints usage numbers only — no credentials.
       value: |
         ```
-        $ python3 ~/.local/share/plasma/plasmoids/dev.slashlogin.ailimits/contents/tools/limit-widget-helper --json | python3 -m json.tool
+        $ python3 ~/.local/share/plasma/plasmoids/io.github.mercurious.ailimits/contents/tools/limit-widget-helper --json | python3 -m json.tool
 
         ```
   - type: input

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.7.1
+
+- Changed: this fork has its own applet id, `io.github.mercurious.ailimits`, so
+  a KDE Store update of the upstream widget no longer replaces it. A panel that
+  shows `dev.slashlogin.ailimits` needs the new widget added in its place.
+- New: Antigravity quota is read from the signed-in `agy` CLI, so the app does
+  not have to be open. The running app stays the source without agy.
+- New: every widget refresh is logged, and `limit-widget-helper --status` shows
+  recent refreshes and how each provider's last read went.
+- Changed: a provider command that is missing, timed out, or could not start
+  now says which.
+- Changed: the panel widget's background shows only on hover.
+
 ## 1.7.0
 
 - Fixed: the tooltip still listed providers that were switched off or hidden

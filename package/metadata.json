@@ -6,15 +6,15 @@
                 "Name": "SLASHLogin"
             }
         ],
-        "BugReportUrl": "https://github.com/SLASHLogin/ai-limits-plasmoid/issues",
+        "BugReportUrl": "https://github.com/mercurious/ai-limits-plasmoid/issues",
         "Category": "System Information",
         "Description": "A monochrome panel widget for AI service limits",
         "Icon": "view-statistics",
-        "Id": "dev.slashlogin.ailimits",
+        "Id": "io.github.mercurious.ailimits",
         "License": "GPL-3.0-or-later",
         "Name": "AI Limits",
-        "Version": "1.7.0",
-        "Website": "https://github.com/SLASHLogin/ai-limits-plasmoid"
+        "Version": "1.7.1",
+        "Website": "https://github.com/mercurious/ai-limits-plasmoid"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

@@ -7,7 +7,9 @@ at `contents/tools/limit-widget-helper` inside the package and is invoked
 through `python3` from a package-relative path, so a Store installation works
 with nothing of this project on `PATH`.
 
-The applet id is `dev.slashlogin.ailimits`. It is deliberately not under
+This fork's applet id is `io.github.mercurious.ailimits`. The Store listing
+belongs to upstream's `dev.slashlogin.ailimits`; the separate id keeps a Store
+update of that widget from replacing this one. It is deliberately not under
 `org.kde.*`, which is reserved for KDE's own projects.
 
 ## Building the upload archive
@@ -113,7 +115,7 @@ The full privacy statement is in the project README.
 ## Store metadata
 
 - Name: **AI Limits**
-- Applet id: **dev.slashlogin.ailimits**
+- Applet id: **io.github.mercurious.ailimits**
 - Version: **1.0.0**
 - Category: **System Information**
 - Plasma version: **6.0+**

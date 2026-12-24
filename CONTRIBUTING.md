@@ -9,7 +9,7 @@ Nothing beyond Plasma 6 and Python 3 is required.
 ```sh
 ./tests/run-offline.sh                            # the whole suite, network blocked
 kpackagetool6 --type Plasma/Applet --install package
-plasmawindowed dev.slashlogin.ailimits            # run the applet standalone
+plasmawindowed io.github.mercurious.ailimits      # run the applet standalone
 ```
 
 Use `run-offline.sh` rather than calling the suites directly. It blocks
