@@ -1,5 +1,7 @@
 # AGENTS.md — AI Limits (KDE Plasma 6 widget)
 
+Memory: read HANDOFF.md first; record decisions in DECISIONS.md; update both and commit before ending a session (see ~/AGENTS.md § MEMORY).
+
 This file captures conventions and preferences learned from the project's
 development history. Follow these unless the user explicitly asks otherwise.
 
@@ -19,6 +21,7 @@ package/contents/
 │   ├── _web.py                   # Shared web-session/cURL cookie & failure helpers
 │   ├── _aliyun.py                # Shared Alibaba Cloud console gateway & token-plan helpers
 │   ├── _opencode.py              # Read-only API key reuse from OpenCode's credential store
+│   ├── _agy.py                   # Antigravity quota from the agy CLI (fork only)
 │   └── <id>.py                   # codex, claude, copilot, mistral, antigravity, ...
 ├── ui/main.qml                   # PlasmoidItem — panel + popup
 ├── ui/ProviderRow.qml            # One provider row (popup)
@@ -41,7 +44,7 @@ tests/
 ```sh
 ./tests/run-offline.sh                                  # full test suite, network blocked
 kpackagetool6 --type Plasma/Applet --upgrade package    # install/update the widget
-plasmawindowed dev.slashlogin.ailimits                  # run standalone for testing
+plasmawindowed io.github.mercurious.ailimits            # run standalone for testing
 ```
 
 After changing widget files (`package/`), **always upgrade and reload the
@@ -54,6 +57,18 @@ kpackagetool6 --type Plasma/Applet --upgrade package
 rm -rf ~/.cache/plasmashell/qmlcache
 setsid -f plasmashell --replace > /tmp/plasmashell-replace.log 2>&1 < /dev/null
 ```
+
+**Never leave the user without a taskbar.** Restarting plasmashell kills the
+user's panel. After any restart, confirm it came back and stays up:
+
+```sh
+sleep 5; pgrep -a plasmashell || systemctl --user start plasma-plasmashell.service
+```
+
+If plasmashell is not running (crashed, exited, or the `--replace` process
+died with the agent's shell), restore it immediately with
+`systemctl --user start plasma-plasmashell.service` and verify again before
+moving on. Never end a turn with plasmashell down.
 
 ## Commit conventions
 
@@ -87,11 +102,10 @@ These are hard-won preferences from iterative visual review. Respect them.
 
 - Show **both values** when a provider has multiple windows (e.g. `64%/36%`
   for Mistral's Month/Vibe, `100%/0%` for Codex's 5h/7d).
-- When a rolling window is exhausted (0%), the panel shows **only the time
-  until reset** as a bare duration — no percentages, no "resets" word, no
-  period label. Example: `5H` or `7D` or `30min`. The opt-in
-  `exhaustedShowsPercent` setting keeps the percentage (`0%`) instead; the
-  reset then appears only in the popup's `R` hint.
+- Dave's panel keeps an exhausted window's percentage (`0%`, or `0%/64%`), with
+  the reset only in the popup's `R` hint. That is upstream's
+  `exhaustedShowsPercent` setting, on in his config; upstream's default shows
+  the time until reset instead.
 - Use the **biggest denominator** for durations: `3d`, `6h`, `30min`, `15s`.
 - **Capitalize** period labels: `5h` → `5H`, `7d` → `7D` (including per-model
   variants like `Opus 7D`).
@@ -199,7 +213,8 @@ When the user asks to release:
 2. Bump version in `package/metadata.json` (already done in feature commits)
 3. Tag: `git tag -a "v<version>" -m "AI Limits <version>"` (matching the
    `v1.2.1` annotated tag format)
-4. Push: `git push origin main && git push origin v<version>`
+4. Push: `git push fork main && git push fork v<version>` (`origin` is upstream
+   SLASHLogin/ai-limits-plasmoid; `fork` is mercurious/ai-limits-plasmoid)
 5. The release workflow (`.github/workflows/release.yml`) verifies, builds the
    archive, audits it, and publishes the GitHub release.
 
