@@ -337,6 +337,19 @@ click it to open the status page. A check that fails keeps the last answer
 rather than claiming an outage or an all-clear it never saw. Only providers
 you have set up are checked, and the requests carry no credentials.
 
+### Checking that it works
+
+Each widget refresh is logged to `~/.cache/limit-widget/runs.jsonl`. Read the
+log without opening the popup:
+
+```sh
+python3 ~/.local/share/plasma/plasmoids/io.github.mercurious.ailimits/contents/tools/limit-widget-helper --status
+```
+
+A refresh missing from the list means the widget stopped refreshing. Failures
+inside the widget itself appear in `journalctl --user -t plasmashell` with an
+`AI Limits:` prefix.
+
 ## Provider limitations
 
 - **ChatGPT:** the helper uses the same OAuth login and usage endpoint

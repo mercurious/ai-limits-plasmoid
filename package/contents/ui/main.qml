@@ -724,6 +724,9 @@ PlasmoidItem {
         if (!stdout) {
             root.loading = false;
             root.errorText = data["stderr"] || i18n("Helper is unavailable");
+            // Visible in `journalctl --user -t plasmashell`, so a failure can
+            // be found without opening the popup.
+            console.warn("AI Limits: helper printed nothing (exit code " + data["exit code"] + "): " + (data["stderr"] || ""));
             return;
         }
 
@@ -749,6 +752,7 @@ PlasmoidItem {
         } catch (error) {
             root.loading = false;
             root.errorText = i18n("Could not read usage data");
+            console.warn("AI Limits: unreadable helper output: " + error);
         }
     }
 

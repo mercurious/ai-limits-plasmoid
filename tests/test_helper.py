@@ -43,6 +43,49 @@ def isolated_env(root):
     return env
 
 
+class RunStatusTest(unittest.TestCase):
+    """--status reads the log that --json runs leave behind."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def helper(self, *arguments, providers=None):
+        config = self.root / "config/limit-widget"
+        config.mkdir(parents=True, exist_ok=True)
+        (config / "providers.json").write_text(json.dumps({"providers": providers or {}}), encoding="utf-8")
+        env = isolated_env(self.root)
+        env["LIMIT_WIDGET_DISABLE_AUTO"] = "1"
+        return subprocess.run([sys.executable, str(HELPER), *arguments], capture_output=True, text=True, env=env)
+
+    def test_no_runs_then_a_clean_run(self):
+        self.assertEqual(self.helper("--status").returncode, 1)
+        self.helper("--json")
+        status = self.helper("--status")
+        self.assertEqual(status.returncode, 0, status.stdout)
+        self.assertRegex(status.stdout, r"\s+ok\n")
+
+    def test_failing_provider_is_named_with_its_reason(self):
+        self.helper("--json", providers={"codex": {"command": ["definitely-not-a-real-command"]}})
+        status = self.helper("--status")
+        self.assertEqual(status.returncode, 1, status.stdout)
+        self.assertIn("errors: codex", status.stdout)
+        self.assertIn("Provider command not found: definitely-not-a-real-command", status.stdout)
+
+    def test_run_that_died_before_finishing_is_flagged(self):
+        """A run killed mid-collection leaves only its start, as a hang would."""
+        self.helper("--json")
+        dead = subprocess.Popen([sys.executable, "-c", "pass"])
+        dead.wait()
+        with (self.root / "cache/limit-widget/runs.jsonl").open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps({"event": "start", "pid": dead.pid,
+                                     "at": "2026-01-01T00:00:00+00:00", "parent": "plasmashell"}) + "\n")
+        status = self.helper("--status")
+        self.assertEqual(status.returncode, 1, status.stdout)
+        self.assertIn("died without finishing", status.stdout)
+
+
 class HelperTest(unittest.TestCase):
     def run_helper(self, config_files=None):
         with tempfile.TemporaryDirectory() as temp:

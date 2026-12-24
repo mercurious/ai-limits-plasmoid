@@ -25,6 +25,7 @@ reads and the JSON a source returns, see
 | `$XDG_CONFIG_HOME/limit-widget/claude-limits.json` | Claude windows cached by the status-line bridge, written `0600`. |
 | `$XDG_STATE_HOME/limit-widget/history.json` | Remaining shares and times per window, kept for eight days. Nothing else. |
 | `$XDG_CACHE_HOME/limit-widget/status.json` | Status-page answers, reused for four minutes. |
+| `$XDG_CACHE_HOME/limit-widget/runs.jsonl` | The last 100 or so collector runs, for `--status`. |
 
 ## Command line
 
@@ -32,6 +33,7 @@ reads and the JSON a source returns, see
 | --- | --- |
 | `limit-widget-helper --json` | Print the snapshot the widget renders (see [Normalized source contract](provider-support.md#normalized-source-contract)). |
 | `limit-widget-helper --text` | Print the same snapshot for a terminal. |
+| `limit-widget-helper --status` | List recent widget refreshes and how each provider's last read went. Exits non-zero when the latest finished run had an error row or crashed, or a run died before finishing. |
 | `limit-widget-helper --list-providers` | List every supported provider with what it reads and how to set it up. Add `--json` for machine-readable output. |
 | `limit-widget-setup claude` | Wrap Claude Code's status-line command with the bridge, after a `0600` backup of `~/.claude/settings.json`. |
 | `limit-widget-setup claude --restore` | Restore the pre-setup Claude settings. |
