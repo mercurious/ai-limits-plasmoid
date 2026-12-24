@@ -792,7 +792,8 @@ PlasmoidItem {
             anchors.fill: parent
             radius: 5
             color: Kirigami.Theme.textColor
-            opacity: compactMouse.containsMouse ? 0.12 : 0.06
+            visible: compactMouse.containsMouse
+            opacity: 0.12
         }
 
         // When no provider qualifies for the panel (e.g. at startup with
