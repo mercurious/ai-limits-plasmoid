@@ -24,6 +24,14 @@ USAGE = "antigravity/agy-usage.json"
 SINGLE = "antigravity/agy-usage-single-bucket.json"
 
 
+def running(pid):
+    """Whether a process is alive; it may vanish while being looked at."""
+    try:
+        return Path(f"/proc/{pid}/stat").read_text(encoding="utf-8").split()[2] != "Z"
+    except (FileNotFoundError, ProcessLookupError):
+        return False
+
+
 def labels(report):
     return [item["label"] for item in agy.windows(report)]
 
@@ -117,11 +125,11 @@ class AgyFetchTest(ProviderTestCase):
         report, detail = agy.usage_report(agy.program(ctx), ctx.env, timeout=1)
         self.assertIsNone(report)
         self.assertEqual(detail, "Antigravity usage report timed out after 1s")
-        status = Path(f"/proc/{child.read_text().strip()}/stat")
+        pid = child.read_text(encoding="utf-8").strip()
         deadline = time.monotonic() + 2
-        while status.exists() and status.read_text().split()[2] != "Z" and time.monotonic() < deadline:
+        while running(pid) and time.monotonic() < deadline:
             time.sleep(0.02)
-        self.assertTrue(not status.exists() or status.read_text().split()[2] == "Z")
+        self.assertFalse(running(pid))
 
     def test_running_app_answers_when_agy_cannot(self):
         rpc = "/exa.language_server_pb.LanguageServerService/GetUserStatus"
